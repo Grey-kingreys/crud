@@ -1,5 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
+using commtoolkit.Services;
+using commtoolkit.ViewModels;
+using commtoolkit.Views;
 
 namespace commtoolkit
 {
@@ -17,8 +20,17 @@ namespace commtoolkit
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            // Enregistrement des services
+            builder.Services.AddSingleton<DatabaseService>();
+
+            // Enregistrement des ViewModels
+            builder.Services.AddTransient<CategoryViewModel>();
+
+            // Enregistrement des Pages
+            builder.Services.AddTransient<CategoryPage>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
